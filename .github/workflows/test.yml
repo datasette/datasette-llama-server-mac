@@ -1,0 +1,39 @@
+name: Test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # The wheel only supports Apple Silicon Macs, and macos-latest is arm64
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    steps:
+    - uses: actions/checkout@v7
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ matrix.python-version }}
+        cache: pip
+        cache-dependency-path: pyproject.toml
+    - name: Install dependencies
+      run: |
+        pip install --group dev
+    - name: Build the wheel
+      run: |
+        python build_wheels.py --download-dir archives
+    - name: Run tests
+      run: |
+        pytest --archives=archives
+    - name: Install the wheel and run the bundled llama-server
+      run: |
+        pip install --no-deps dist/*.whl
+        # Leave the checkout so Python imports the installed wheel
+        cd "$RUNNER_TEMP"
+        LLAMA_SERVER="$(python -c 'from datasette_llama_server_mac import get_llama_server_path; print(get_llama_server_path() or "")')"
+        test -n "$LLAMA_SERVER"
+        "$LLAMA_SERVER" --version

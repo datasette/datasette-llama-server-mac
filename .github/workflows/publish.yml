@@ -1,0 +1,54 @@
+name: Publish Python Package
+
+on:
+  release:
+    types: [created]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    steps:
+    - uses: actions/checkout@v7
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ matrix.python-version }}
+        cache: pip
+        cache-dependency-path: pyproject.toml
+    - name: Install dependencies
+      run: |
+        pip install --group dev
+    - name: Build the wheel
+      run: |
+        python build_wheels.py --download-dir archives
+    - name: Run tests
+      run: |
+        python -m pytest --archives=archives
+  deploy:
+    runs-on: macos-latest
+    needs: [test]
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+    - uses: actions/checkout@v7
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.15"
+    - name: Build
+      run: |
+        python build_wheels.py
+    - name: Publish
+      # pypa/gh-action-pypi-publish only runs on Linux. uv publish uses
+      # PyPI trusted publishing from any runner.
+      run: |
+        pip install uv
+        uv publish dist/*.whl
