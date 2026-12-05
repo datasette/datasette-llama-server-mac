@@ -1,0 +1,25 @@
+# This file is for development only (`uv run pytest`).
+# The published wheels are built by build_wheels.py, which adds the
+# llama-server binary. The build backend below refuses to run, so `uv build`
+# or `pip wheel .` cannot produce a wheel that is missing the binary.
+[project]
+name = "datasette-llama-server-mac"
+version = "0"
+requires-python = ">=3.11"
+dependencies = []
+classifiers = ["Private :: Do Not Upload"]
+
+[build-system]
+requires = []
+build-backend = "_refuse_build"
+backend-path = ["."]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
