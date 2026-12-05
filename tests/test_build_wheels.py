@@ -108,9 +108,13 @@ def test_metadata(build):
     assert message.get_all("Requires-Dist") == ["datasette-llama-server"]
     assert message["License-Expression"] == "Apache-2.0 AND MIT"
     assert message.get_all("License-File") == ["LICENSE", "LICENSE.llama.cpp"]
-    assert "Homepage, https://github.com/datasette/datasette-llama-server" in message.get_all(
-        "Project-URL"
-    )
+    assert message.get_all("Project-URL") == [
+        "Homepage, https://github.com/datasette/datasette-llama-server-mac",
+        "Changelog, https://github.com/datasette/datasette-llama-server-mac/releases",
+        "Issues, https://github.com/datasette/datasette-llama-server-mac/issues",
+        "datasette-llama-server, https://github.com/datasette/datasette-llama-server",
+        "llama.cpp, https://github.com/ggml-org/llama.cpp",
+    ]
     assert message["Description-Content-Type"] == "text/markdown"
     assert message.get_payload().startswith("# datasette-llama-server-mac\n")
     assert message["Summary"]

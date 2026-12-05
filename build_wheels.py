@@ -62,7 +62,8 @@ PACKAGE_NAME = "datasette-llama-server-mac"
 MODULE_NAME = "datasette_llama_server_mac"
 ENTRY_BINARY = "llama-server"
 LLAMA_LICENSE_NAME = "LICENSE.llama.cpp"
-REPO_URL = "https://github.com/datasette/datasette-llama-server"
+REPO_URL = "https://github.com/datasette/datasette-llama-server-mac"
+PLUGIN_URL = "https://github.com/datasette/datasette-llama-server"
 
 # Fixed timestamp for every zip entry so rebuilds are byte-identical.
 ZIP_DATE_TIME = (2020, 1, 1, 0, 0, 0)
@@ -349,7 +350,9 @@ def metadata(readme: str) -> str:
         ("License-File", "LICENSE"),
         ("License-File", LLAMA_LICENSE_NAME),
         ("Project-URL", f"Homepage, {REPO_URL}"),
+        ("Project-URL", f"Changelog, {REPO_URL}/releases"),
         ("Project-URL", f"Issues, {REPO_URL}/issues"),
+        ("Project-URL", f"datasette-llama-server, {PLUGIN_URL}"),
         ("Project-URL", "llama.cpp, https://github.com/ggml-org/llama.cpp"),
         ("Classifier", "Framework :: Datasette"),
         ("Classifier", "Operating System :: MacOS"),
