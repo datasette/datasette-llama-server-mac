@@ -12,9 +12,13 @@ This also installs `datasette-llama-server`. The plugin finds the bundled binary
 
 ## Running llama-server directly
 
-To run the bundled `llama-server` yourself, pass it any arguments after the module name:
+You can run the bundled `llama-server` without Datasette. Everything after the module name is passed to it unchanged:
 ```bash
 python -m datasette_llama_server_mac.server --port 8080 -hf unsloth/Qwen3.5-4B-GGUF
+```
+To see the options llama-server accepts:
+```bash
+python -m datasette_llama_server_mac.server --help
 ```
 
 ## What is inside
