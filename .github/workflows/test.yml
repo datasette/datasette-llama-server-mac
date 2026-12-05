@@ -37,3 +37,4 @@ jobs:
         LLAMA_SERVER="$(python -c 'from datasette_llama_server_mac import get_llama_server_path; print(get_llama_server_path() or "")')"
         test -n "$LLAMA_SERVER"
         "$LLAMA_SERVER" --version
+        python -m datasette_llama_server_mac.server --version

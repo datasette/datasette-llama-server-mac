@@ -10,6 +10,13 @@ datasette install datasette-llama-server-mac
 ```
 This also installs `datasette-llama-server`. The plugin finds the bundled binary automatically, so there is no need to install llama.cpp separately.
 
+## Running llama-server directly
+
+To run the bundled `llama-server` yourself, pass it any arguments after the module name:
+```bash
+python -m datasette_llama_server_mac.server --port 8080 -hf unsloth/Qwen3.5-4B-GGUF
+```
+
 ## What is inside
 
 The `llama-server` executable and the libraries it loads, unmodified, from llama.cpp 1.1.1 (build [`b12977`](https://github.com/ggml-org/llama.cpp/releases/tag/b12977)). The package version matches the llama.cpp version.

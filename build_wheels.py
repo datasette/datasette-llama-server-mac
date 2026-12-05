@@ -417,7 +417,7 @@ def build_wheel(
         read = read_macho
     verify_sha256(archive, spec.sha256)
     readme = (source_dir / "README.md").read_text(encoding="utf-8")
-    init_py = (source_dir / MODULE_NAME / "__init__.py").read_bytes()
+    modules = sorted((source_dir / MODULE_NAME).glob("*.py"))
     apache_license = (source_dir / "LICENSE").read_bytes()
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -428,10 +428,10 @@ def build_wheel(
         llama_license = (release_dir / "LICENSE").read_bytes()
 
         files: dict[str, tuple[bytes, int]] = {
-            f"{MODULE_NAME}/__init__.py": (init_py, 0o644),
-            f"{MODULE_NAME}/_build.py": (build_py(spec).encode("utf-8"), 0o644),
-            f"{MODULE_NAME}/bin/{LLAMA_LICENSE_NAME}": (llama_license, 0o644),
+            f"{MODULE_NAME}/{module.name}": (module.read_bytes(), 0o644) for module in modules
         }
+        files[f"{MODULE_NAME}/_build.py"] = (build_py(spec).encode("utf-8"), 0o644)
+        files[f"{MODULE_NAME}/bin/{LLAMA_LICENSE_NAME}"] = (llama_license, 0o644)
         for name, real in closure.items():
             files[f"{MODULE_NAME}/bin/{name}"] = (real.read_bytes(), 0o755)
 

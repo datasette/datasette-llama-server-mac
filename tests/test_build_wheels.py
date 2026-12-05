@@ -38,6 +38,7 @@ def test_wheel_contents(build):
         [
             f"{PKG}/__init__.py",
             f"{PKG}/_build.py",
+            f"{PKG}/server.py",
             f"{PKG}/bin/LICENSE.llama.cpp",
             f"{PKG}/bin/llama-server",
             f"{PKG}/bin/libllama-server-impl.dylib",
