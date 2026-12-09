@@ -4,6 +4,7 @@ import hashlib
 import io
 import stat
 import tarfile
+import tomllib
 import zipfile
 
 import pytest
@@ -104,7 +105,7 @@ def test_metadata(build):
     message = Parser().parsestr(text)
     assert message["Metadata-Version"] == "2.4"
     assert message["Name"] == "datasette-llama-server-mac"
-    assert message["Version"] == build_wheels.LLAMA_CPP_VERSION
+    assert message["Version"] == build_wheels.PACKAGE_VERSION
     assert message["Requires-Python"] == ">=3.11"
     assert message.get_all("Requires-Dist") == ["datasette-llama-server"]
     assert message["License-Expression"] == "Apache-2.0 AND MIT"
@@ -119,6 +120,13 @@ def test_metadata(build):
     assert message["Description-Content-Type"] == "text/markdown"
     assert message.get_payload().startswith("# datasette-llama-server-mac\n")
     assert message["Summary"]
+
+
+def test_pyproject_version_matches():
+    # pyproject.toml is not used to build the wheel, so nothing else keeps
+    # its version in step with the one build_wheels.py publishes
+    pyproject = tomllib.loads((build_wheels.HERE / "pyproject.toml").read_text())
+    assert pyproject["project"]["version"] == build_wheels.PACKAGE_VERSION
 
 
 def test_build_py(build):

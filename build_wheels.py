@@ -38,12 +38,13 @@ from typing import Callable
 #    https://github.com/ggml-org/llama.cpp/releases/tag/<tag>, check it
 #    against the digest GitHub shows for the asset, and record it in ARCHIVE.
 # 3. Set LLAMA_CPP_VERSION and LLAMA_CPP_COMMIT from `llama-server --version`.
-# 4. Set PACKAGE_VERSION. Use LLAMA_CPP_VERSION, or add a .postN suffix to
-#    republish the same llama.cpp build with packaging fixes.
+# 4. Set PACKAGE_VERSION. It is LLAMA_CPP_VERSION plus an alpha suffix while
+#    this package is in alpha: a0 for the first release of a llama.cpp build,
+#    a1 and so on to republish the same build with packaging fixes.
 LLAMA_CPP_VERSION = "1.1.1"
 LLAMA_CPP_BUILD = "b12977"
 LLAMA_CPP_COMMIT = "1579b0254"
-PACKAGE_VERSION = LLAMA_CPP_VERSION
+PACKAGE_VERSION = LLAMA_CPP_VERSION + "a0"
 
 RELEASE_URL = "https://github.com/ggml-org/llama.cpp/releases/download/{build}/{filename}"
 

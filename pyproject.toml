@@ -4,7 +4,7 @@
 # or `pip wheel .` cannot produce a wheel that is missing the binary.
 [project]
 name = "datasette-llama-server-mac"
-version = "0"
+version = "1.1.1a0"
 requires-python = ">=3.11"
 dependencies = []
 classifiers = ["Private :: Do Not Upload"]

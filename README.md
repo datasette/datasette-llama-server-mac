@@ -23,7 +23,7 @@ python -m datasette_llama_server_mac.server --help
 
 ## What is inside
 
-The `llama-server` executable and the libraries it loads, unmodified, from llama.cpp 1.1.1 (build [`b12977`](https://github.com/ggml-org/llama.cpp/releases/tag/b12977)). The package version matches the llama.cpp version.
+The `llama-server` executable and the libraries it loads, unmodified, from llama.cpp 1.1.1 (build [`b12977`](https://github.com/ggml-org/llama.cpp/releases/tag/b12977)). The package version is the llama.cpp version with an alpha suffix, for example `1.1.1a0`.
 
 ## Supported platforms
 
